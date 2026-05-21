@@ -1,0 +1,433 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northwest Vietnam Travel Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f7fbe8, #eef7ea);
+      color: #1f2937;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)),
+      url('https://images.unsplash.com/photo-1570366583862-f91883984fde?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold tracking-wide text-slate-800">
+        Northwest Vietnam
+      </h1>
+
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-700">
+        <a href="#home" class="hover:text-green-600 transition">Home</a>
+        <a href="#destinations" class="hover:text-green-600 transition">Destinations</a>
+        <a href="#budget" class="hover:text-green-600 transition">Budget Calculator</a>
+        <a href="#about" class="hover:text-green-600 transition">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero min-h-screen flex items-center justify-center text-white px-6">
+    <div class="max-w-4xl text-center">
+      <p class="uppercase tracking-[5px] text-sm mb-5 text-slate-200">
+        STEM Travel Project
+      </p>
+
+      <h2 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+        Explore the Beauty of
+        Northwest Vietnam
+      </h2>
+
+      <p class="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Discover mountain landscapes, cultural destinations, and sustainable tourism experiences through a modern travel portal designed for educational STEM projects.
+      </p>
+
+      <!-- SEARCH BAR -->
+      <div class="glass max-w-2xl mx-auto rounded-2xl p-4 flex flex-col md:flex-row gap-4">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search destinations..."
+          class="flex-1 px-5 py-4 rounded-xl text-slate-800 outline-none"
+        />
+
+        <button
+          onclick="searchDestination()"
+          class="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-xl font-semibold transition"
+        >
+          Search
+        </button>
+      </div>
+
+      <p id="searchResult" class="mt-6 text-slate-200"></p>
+    </div>
+  </section>
+
+  <!-- NORTHWEST OVERVIEW -->
+  <section class="py-20 px-6 bg-gradient-to-r from-green-100 to-yellow-50">
+    <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl p-10">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h3 class="text-4xl font-bold text-slate-800 mb-6">
+            Northwest Vietnam
+          </h3>
+
+          <p class="text-slate-600 leading-relaxed text-lg mb-8">
+            Northwest Vietnam is one of the most beautiful regions in the country, known for mountain ranges, ethnic cultures, terraced rice fields, and eco-tourism destinations. This section introduces three famous places: Sapa, Mu Cang Chai, and Moc Chau.
+          </p>
+
+          <a
+            href="https://sites.google.com/view/tay-bac-go-to-love/trang-ch%E1%BB%A7"
+            target="_blank"
+            class="inline-block bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-7 py-4 rounded-xl font-semibold transition"
+          >
+            More Information
+          </a>
+        </div>
+
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1677123630310-db4800dfd4e0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Northwest Vietnam"
+            class="rounded-3xl shadow-lg h-[350px] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16">
+        <h3 class="text-4xl font-bold text-slate-800 mb-4">
+          Featured Destinations
+        </h3>
+
+        <p class="text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Explore three of the most iconic destinations in Northwest Vietnam, known for their natural beauty, cultural heritage, and tourism potential.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- SAPA -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+          <img
+            src="https://images.unsplash.com/photo-1732099083114-4fb49a280eec?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Sapa"
+            class="h-64 w-full object-cover"
+          />
+
+          <div class="p-8">
+            <h4 class="text-2xl font-bold mb-4 text-slate-800">Sapa</h4>
+
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Sapa is famous for its terraced rice fields, cool climate, and diverse ethnic communities. It is one of Vietnam's most popular mountain destinations for eco-tourism and trekking.
+            </p>
+
+            <a
+              href="https://sapatoiyeuhihi.my.canva.site/"
+              target="_blank"
+              class="inline-block bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-6 py-3 rounded-xl font-semibold transition"
+            >
+              More Information
+            </a>
+          </div>
+        </div>
+
+        <!-- MU CANG CHAI -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+          <img
+            src="https://images.unsplash.com/photo-1742908576388-83e8da9efd3c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Mu Cang Chai"
+            class="h-64 w-full object-cover"
+          />
+
+          <div class="p-8">
+            <h4 class="text-2xl font-bold mb-4 text-slate-800">Mu Cang Chai</h4>
+
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Mu Cang Chai is well known for its breathtaking rice terraces and seasonal golden landscapes. The region attracts photographers, travelers, and researchers interested in sustainable agriculture.
+            </p>
+
+            <a
+              href="https://dulichmucangchai.tempisite.com/"
+              target="_blank"
+              class="inline-block bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-6 py-3 rounded-xl font-semibold transition"
+            >
+              More Information
+            </a>
+          </div>
+        </div>
+
+        <!-- MOC CHAU -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+          <img
+            src="https://images.unsplash.com/photo-1618393529785-1f4e96275e9a?q=80&w=1101&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Moc Chau"
+            class="h-64 w-full object-cover"
+          />
+
+          <div class="p-8">
+            <h4 class="text-2xl font-bold mb-4 text-slate-800">Moc Chau</h4>
+
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Moc Chau is a highland plateau recognized for tea plantations, flower fields, and fresh air. It is an ideal destination for nature tourism and agricultural development studies.
+            </p>
+
+            <a
+              href="https://sites.google.com/view/dulichmochau/trang-ch%E1%BB%A7"
+              target="_blank"
+              class="inline-block bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-6 py-3 rounded-xl font-semibold transition"
+            >
+              More Information
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET CALCULATOR -->
+  <section id="budget" class="py-24 px-6 bg-slate-900 text-white">
+    <div class="max-w-4xl mx-auto">
+
+      <div class="text-center mb-14">
+        <h3 class="text-4xl font-bold mb-4">
+          Travel Budget Calculator
+        </h3>
+
+        <p class="text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Estimate your travel expenses for a Northwest Vietnam journey using this simple budget planning tool.
+        </p>
+      </div>
+
+      <div class="bg-white text-slate-800 rounded-3xl p-10 shadow-2xl">
+
+        <div class="mb-8 bg-yellow-50 border border-yellow-200 rounded-2xl p-6">
+          <h4 class="text-2xl font-bold mb-4 text-slate-800">Suggested Travel Packages</h4>
+
+          <div class="grid md:grid-cols-3 gap-4">
+
+            <button onclick="fillBudget(80,40,30,20)" class="bg-green-600 hover:bg-green-700 text-white rounded-2xl p-5 text-left transition">
+              <h5 class="font-bold text-lg mb-2">Economy</h5>
+              <p class="text-sm text-green-100">
+                Budget-friendly option for students and backpackers.
+              </p>
+            </button>
+
+            <button onclick="fillBudget(150,80,70,50)" class="bg-yellow-500 hover:bg-yellow-600 text-slate-900 rounded-2xl p-5 text-left transition">
+              <h5 class="font-bold text-lg mb-2">Standard</h5>
+              <p class="text-sm">
+                Comfortable travel experience with balanced expenses.
+              </p>
+            </button>
+
+            <button onclick="fillBudget(300,150,120,100)" class="bg-slate-900 hover:bg-slate-700 text-white rounded-2xl p-5 text-left transition">
+              <h5 class="font-bold text-lg mb-2">Premium</h5>
+              <p class="text-sm text-slate-300">
+                Premium services, hotels, and private transportation.
+              </p>
+            </button>
+
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+          <div>
+            <label class="block mb-3 font-semibold">Accommodation (USD)</label>
+            <input
+              type="number"
+              id="hotel"
+              placeholder="Example: 120"
+              class="w-full border border-slate-300 rounded-xl px-5 py-4 outline-none focus:border-green-500"
+            />
+          </div>
+
+          <div>
+            <label class="block mb-3 font-semibold">Transportation (USD)</label>
+            <input
+              type="number"
+              id="transport"
+              placeholder="Example: 80"
+              class="w-full border border-slate-300 rounded-xl px-5 py-4 outline-none focus:border-green-500"
+            />
+          </div>
+
+          <div>
+            <label class="block mb-3 font-semibold">Food & Drinks (USD)</label>
+            <input
+              type="number"
+              id="food"
+              placeholder="Example: 60"
+              class="w-full border border-slate-300 rounded-xl px-5 py-4 outline-none focus:border-green-500"
+            />
+          </div>
+
+          <div>
+            <label class="block mb-3 font-semibold">Activities (USD)</label>
+            <input
+              type="number"
+              id="activities"
+              placeholder="Example: 40"
+              class="w-full border border-slate-300 rounded-xl px-5 py-4 outline-none focus:border-green-500"
+            />
+          </div>
+
+        </div>
+
+        <button
+          onclick="calculateBudget()"
+          class="mt-10 w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-xl font-semibold text-lg transition"
+        >
+          Calculate Total Budget
+        </button>
+
+        <div class="mt-8 text-center">
+          <p class="text-lg text-slate-600">Estimated Total Cost</p>
+          <h4 id="totalBudget" class="text-5xl font-bold mt-3 text-slate-900">
+            $0
+          </h4>
+
+          <div id="budgetSuggestion" class="mt-6 bg-green-50 border border-green-200 rounded-2xl p-5 text-left">
+            <h5 class="font-bold text-green-700 mb-2">Travel Suggestion</h5>
+            <p class="text-slate-600">
+              Enter your estimated expenses to receive a personalized travel recommendation.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-24 px-6 bg-white">
+    <div class="max-w-5xl mx-auto text-center">
+      <h3 class="text-4xl font-bold text-slate-800 mb-6">
+        About This Project
+      </h3>
+
+      <p class="text-slate-600 leading-relaxed text-lg max-w-3xl mx-auto">
+        This website was created as a STEM project to combine technology, tourism, and cultural research into one interactive platform. The project focuses on promoting sustainable tourism in Northwest Vietnam while improving digital design and web development skills.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-10 text-center px-6">
+    <p>
+      Northwest Vietnam Travel Portal • STEM Project 2026
+    </p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    function fillBudget(hotel, transport, food, activities) {
+      document.getElementById('hotel').value = hotel;
+      document.getElementById('transport').value = transport;
+      document.getElementById('food').value = food;
+      document.getElementById('activities').value = activities;
+
+      calculateBudget();
+    }
+
+    function calculateBudget() {
+      const hotel = parseFloat(document.getElementById('hotel').value) || 0;
+      const transport = parseFloat(document.getElementById('transport').value) || 0;
+      const food = parseFloat(document.getElementById('food').value) || 0;
+      const activities = parseFloat(document.getElementById('activities').value) || 0;
+
+      const total = hotel + transport + food + activities;
+
+      document.getElementById('totalBudget').innerText = '$' + total;
+
+      const suggestion = document.getElementById('budgetSuggestion');
+
+      if (total < 150) {
+        suggestion.innerHTML = `
+          <h5 class="font-bold text-green-700 mb-2">Budget Level: Economy</h5>
+          <p class="text-slate-600">
+            Suitable for backpackers and budget-friendly travel experiences.
+          </p>
+        `;
+      }
+      else if (total >= 150 && total < 350) {
+        suggestion.innerHTML = `
+          <h5 class="font-bold text-yellow-700 mb-2">Budget Level: Standard</h5>
+          <p class="text-slate-600">
+            Provides a comfortable travel experience with balanced accommodation and activities.
+          </p>
+        `;
+      }
+      else {
+        suggestion.innerHTML = `
+          <h5 class="font-bold text-red-700 mb-2">Budget Level: Premium</h5>
+          <p class="text-slate-600">
+            Ideal for luxury accommodation, premium transport, and advanced travel services.
+          </p>
+        `;
+      }
+    }
+
+    function searchDestination() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const result = document.getElementById('searchResult');
+
+      if (input.includes('sapa')) {
+        result.innerText = 'Sapa is famous for mountain landscapes and terraced rice fields.';
+      }
+      else if (input.includes('mu cang chai')) {
+        result.innerText = 'Mu Cang Chai is known for beautiful golden rice terraces.';
+      }
+      else if (input.includes('moc chau')) {
+        result.innerText = 'Moc Chau is popular for tea hills, flowers, and cool weather.';
+      }
+      else {
+        result.innerText = 'Destination not found. Try searching for Sapa, Mu Cang Chai, or Moc Chau.';
+      }
+    }
+
+  </script>
+
+</body>
+</html>
